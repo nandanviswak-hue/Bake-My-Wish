@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "ecNhP4du35Y7qBto5cpkH"
+uri = "file://artifacts/bake-my-wish/public/gallery-1.png"
+type = "image"
+title = "Custom birthday cake on stand"
+
+[[generated]]
+id = "g0Rk6StR3ykS-TswyP5Tk"
+uri = "file://artifacts/bake-my-wish/public/gallery-2.png"
+type = "image"
+title = "Korean bento cake pastel"
+
+[[generated]]
+id = "Dq_SpTxygU6-tkckgg0TX"
+uri = "file://artifacts/bake-my-wish/public/gallery-3.png"
+type = "image"
+title = "Assorted chocolate cupcakes"
+
+[[generated]]
+id = "dNUc4A3nqrrkzpfI7AyMA"
+uri = "file://artifacts/bake-my-wish/public/gallery-4.png"
+type = "image"
+title = "Blueberry pastry slice"
+
+[[generated]]
+id = "6XcMoiUs3R3fS8cJfFkMX"
+uri = "file://artifacts/bake-my-wish/public/gallery-5.png"
+type = "image"
+title = "Cozy bakery cafe interior"
+
+[[generated]]
+id = "LHZxWdrsXHfePUK9g_s-w"
+uri = "file://artifacts/bake-my-wish/public/gallery-6.png"
+type = "image"
+title = "Veg cheese momos steaming"
+
+[[generated]]
+id = "t1CZRKQm5sDyLztnA3zET"
+uri = "file://artifacts/bake-my-wish/public/gallery-7.png"
+type = "image"
+title = "Belgium hot chocolate cup"
+
+[[generated]]
+id = "8UFmxsPp9PmhtNSVaIxpD"
+uri = "file://artifacts/bake-my-wish/public/gallery-8.png"
+type = "image"
+title = "Elegant tiered wedding cake"
+
+[[generated]]
+id = "UFOpUrxt-sbeiUfbDofYa"
+uri = "file://artifacts/bake-my-wish/public/hero-bg.png"
+type = "image"
+title = "Warm bakery hero background"

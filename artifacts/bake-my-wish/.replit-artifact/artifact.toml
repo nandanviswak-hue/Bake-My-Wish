@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Bake My Wish"
+version = "1.0.0"
+id = "artifacts/bake-my-wish"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25701
+
+[services.development]
+run = "pnpm --filter @workspace/bake-my-wish run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bake-my-wish", "run", "build" ]
+publicDir = "artifacts/bake-my-wish/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25701"
+BASE_PATH = "/"

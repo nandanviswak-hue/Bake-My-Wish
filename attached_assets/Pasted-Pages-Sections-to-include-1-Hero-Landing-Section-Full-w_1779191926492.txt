@@ -1,0 +1,42 @@
+Pages & Sections to include:
+1. Hero / Landing Section
+	•	Full-width banner with the tagline: “You Name It — We Bake It”
+	•	Animated soft background of baked goods / café ambience
+	•	CTA buttons: “Order a Cake” and “Visit Us”
+	•	Display the bilingual name: Bake My Wish / బేక్ మై విష్
+2. About Us
+	•	Women-owned, 11+ year legacy bakery-café in Vizag
+	•	Story: A passion project turned beloved community spot in Lawsons Bay
+	•	Highlight: Live baking experience in-store, cozy wooden outdoor seating, vibrant ambience with creeping plants
+	•	Quote pulled from reviews: “It’s not just another bakery — it’s an experience you’d love every day.”
+3. Menu / Offerings — split into categories:
+	•	🎂 Cakes: Birthday cakes, custom/bento cakes, dark chocolate cake, chocolate fudge cake, red velvet, cheesecake (eggless options), wedding cakes
+	•	🧁 Cupcakes & Pastries: Mouse cupcakes, strawberry cupcakes, choco chip pastry, blueberry pastry, butterscotch pastry, chocolate truffle pastry, cakesickles
+	•	🍪 Cookies & Biscuits
+	•	🥪 Café Bites: Dosa wraps, Veg Chilli Cheese Momos, chicken tikka sandwich, baked mac & cheese pasta, nachos
+	•	🍫 Drinks: Belgium Hot Chocolate, chocolate milkshake, creamy shakes
+	•	💰 Price range: ₹200–₹400 per person
+4. Custom Cake Orders
+	•	Prominent section encouraging custom/personalized cake orders
+	•	Simple inquiry form: Name, occasion, flavour preference, date needed, phone number
+	•	Highlight bento cakes and themed birthday cakes as specialties
+5. Reviews / Social Proof
+	•	Google rating badge: ⭐ 4.1 (2,105+ reviews)
+	•	Rotating carousel of top customer reviews, e.g.:
+	•	“Tasty food with good service — must try chicken tikka sandwich”
+	•	“Veg Chilli Cheese Momos are a standout — perfectly balanced heat with a gooey cheese center”
+	•	“Belgium Hot Chocolate is deep, authentic, and easily one of the best in Vizag”
+6. Gallery
+	•	Photo grid of cakes, café interior, food items (sourced from 1,363+ Google photos)
+	•	Light masonry-style layout
+7. Visit Us / Contact
+	•	Address: 149 Main Road, Opp NCC Canteen, Lawsons Bay Colony, Visakhapatnam, AP 530017
+	•	Phone: 095817 38528
+	•	Hours: Open daily, closes 10 PM
+	•	Embedded Google Map
+	•	Icons for Dine-in | Takeaway | No-contact delivery
+	•	WhatsApp order button
+8. Footer
+	•	Bilingual name, tagline, social links (Instagram priority)
+	•	“Women-Owned Business 💗” badge
+	•	Quick links to menu and custom orders
