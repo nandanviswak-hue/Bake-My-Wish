@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { Plus, Check } from "lucide-react";
 
 const categories = [
   {
@@ -65,12 +66,58 @@ const categories = [
   },
 ];
 
-export default function Menu() {
+interface MenuProps {
+  cartItems: { name: string; qty: number }[];
+  onAdd: (name: string, category: string) => void;
+}
+
+function AddButton({ itemName, category, qty, onAdd }: { itemName: string; category: string; qty: number; onAdd: (name: string, category: string) => void }) {
+  const [flash, setFlash] = useState(false);
+
+  const handleClick = () => {
+    onAdd(itemName, category);
+    setFlash(true);
+    setTimeout(() => setFlash(false), 700);
+  };
+
+  return (
+    <button
+      onClick={handleClick}
+      data-testid={`add-to-order-${itemName.toLowerCase().replace(/\s+/g, "-")}`}
+      className={`mt-4 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-sm font-semibold transition-all duration-300 ${
+        flash
+          ? "bg-[#5C3317] text-[#FDF3E7]"
+          : qty > 0
+          ? "bg-[#D4956A]/20 text-[#D4956A] border border-[#D4956A]/40 hover:bg-[#D4956A]/30"
+          : "bg-[#E8C5A0]/60 text-[#5C3317] border border-[#E8C5A0] hover:bg-[#D4956A]/20 hover:border-[#D4956A]/40 hover:text-[#D4956A]"
+      }`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {flash ? (
+          <motion.span key="check" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="flex items-center gap-1.5">
+            <Check className="w-4 h-4" /> Added!
+          </motion.span>
+        ) : qty > 0 ? (
+          <motion.span key="count" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-1.5">
+            <Plus className="w-4 h-4" /> Add more · {qty} in cart
+          </motion.span>
+        ) : (
+          <motion.span key="add" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-1.5">
+            <Plus className="w-4 h-4" /> Add to Order
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </button>
+  );
+}
+
+export default function Menu({ cartItems, onAdd }: MenuProps) {
   const [active, setActive] = useState("cakes");
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   const current = categories.find((c) => c.id === active)!;
+  const getQty = (name: string) => cartItems.find((i) => i.name === name)?.qty ?? 0;
 
   return (
     <section id="menu" className="py-20 px-4" style={{ background: "linear-gradient(180deg, #FDF3E7 0%, #F5E6D0 100%)" }}>
@@ -83,7 +130,7 @@ export default function Menu() {
         >
           <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#B56576] mb-3">Our Offerings</span>
           <h2 className="font-serif text-4xl md:text-5xl text-[#5C3317] mb-2">The Menu</h2>
-          <p className="text-[#5C3317]/60 mt-3">Price range: ₹200–₹400 per person</p>
+          <p className="text-[#5C3317]/60 mt-3">Price range: ₹200–₹400 per person · Tap any item to add it to your WhatsApp order</p>
           <div className="w-16 h-0.5 bg-[#D4956A] mx-auto mt-4" />
         </motion.div>
 
@@ -124,7 +171,7 @@ export default function Menu() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: i * 0.06 }}
               data-testid={`menu-item-${item.name.toLowerCase().replace(/\s+/g, "-")}`}
-              className="bg-white/70 border border-[#E8C5A0] rounded-2xl p-5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group"
+              className="bg-white/70 border border-[#E8C5A0] rounded-2xl p-5 hover:shadow-md transition-all duration-300 flex flex-col"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
                 <h3 className="font-serif text-[#5C3317] font-semibold">{item.name}</h3>
@@ -139,7 +186,13 @@ export default function Menu() {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-[#5C3317]/60">{item.desc}</p>
+              <p className="text-sm text-[#5C3317]/60 flex-1">{item.desc}</p>
+              <AddButton
+                itemName={item.name}
+                category={current.label}
+                qty={getQty(item.name)}
+                onAdd={onAdd}
+              />
             </motion.div>
           ))}
         </motion.div>
